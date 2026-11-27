@@ -7,6 +7,11 @@ cask "collect-screensavers" do
   desc "Real-time 3D Collect screen savers: Collect Chase and Collect Swell"
   homepage "https://collect-hero-c.vercel.app/screensaver"
 
+  livecheck do
+    url "https://collect-hero-c.vercel.app/download/latest.txt"
+    regex(/^v?(\d+(?:\.\d+)+)\s*$/i)
+  end
+
   depends_on macos: ">= :ventura"
 
   screen_saver "Collect Screensavers/Collect Chase.saver"
